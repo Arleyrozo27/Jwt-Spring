@@ -12,7 +12,7 @@ RUN mvn -q -e -B dependency:go-offline
 
 COPY src ./src
 
-RUN mvn -q -e -B clean package -DskipTest
+RUN mvn -q -e -B clean package -DskipTests
 
 #=====================================================
 #ETAPA 2: EJECUCION (RUNTIME)
