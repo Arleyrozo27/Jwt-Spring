@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8080:8080" #[puerto del PC] : [puerto del contenedor]
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/mydb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_DATASOURCE_DDL_AUTO: update
+    networks:
+      - app-net
+
+  db:
+    image: postgres:16
+    container_name: postgres-jwt
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgres/data
+    ports:
+      - "5433:5432"
+    networks:
+      - app-net
+networks:
+  app-net:
+
+volumes:
+  pgdata:
